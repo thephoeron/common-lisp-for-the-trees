@@ -1,6 +1,6 @@
 ---
 name: "common-lisp"
-description: "Use for Common Lisp questions about the ANSI standard, portable code, libraries (Quicklisp, Ultralisp) and the Lisp community. Checks the HyperSpec first; defers implementation-specific features to implementation docs."
+description: "Use every time you write Common Lisp code (LLTHW style rules), and for questions on the ANSI standard, portable code, libraries and the Lisp community. Checks the HyperSpec first."
 ---
 
 # Common Lisp
@@ -111,8 +111,49 @@ A Quicklisp-compatible dist built from projects' source repositories, updated ev
 - **Conformance:** the ANSI test suite, `https://gitlab.common-lisp.net/ansi-test/ansi-test` (Paul Dietz's suite, used by many implementations; explicitly not a ranking of implementations).
 - **Prefer the MOP through `closer-mop`**, and test MOP code on more than one implementation.
 
+## Code style (LLTHW Exercise 1.1.7)
+
+Every time you write Common Lisp code, follow the style guide in *Learn Lisp The Hard Way*, Exercise 1.1.7, "Common Lisp Style Guide": `https://github.com/thephoeron/LLTHW/blob/master/book/1-01-07-style-guide.md` (paraphrased below from commit `469f87c`, 2026-12-15). If the file has changed since, follow the current version and flag the difference. The precedence notes at the end settle conflicts.
+
+**Load order.** Load this skill first whenever you write Common Lisp code. Then load the lispworks skill only for implementation-specific code (LispWorks features, libraries or behaviour). These style rules apply to that code too.
+
+**Naming**
+- Symbol names are lower case, short and descriptive, with words joined by single hyphens.
+- Strings given to `intern` or `find-symbol` are upper case, so the symbol reads without bars. Keep `|...|` for names that must be case-sensitive, usually in foreign interfaces.
+- Every global defined with `defvar` or `defparameter` wears `*earmuffs*`; constants wear `+plus-signs+`.
+- Package-internal helpers that aren't exported start with `%`.
+- Predicates end in `p` after a single word (`integerp`) and in `-p` after a hyphenated name (`bit-vector-p`).
+- Name destructive or side-effecting functions so that it is obvious they are.
+
+**Layout**
+- Close all trailing parentheses on the last line of code, never on lines of their own.
+- Indent with spaces, never tabs. Bodies sit two spaces in from their parent form; arguments that won't fit on one line line up in a column under the first (as with the three subforms of `if`).
+- Separate forms with one space or one newline, and top-level forms with one blank line; add no other whitespace.
+- Don't pad with spaces or tabs to force table-like columns (for example across `defclass` slot specifiers); move a long slot's remaining options to the next line instead.
+- When unsure of a layout, check how the pretty printer lays the form out.
+
+**Comments and documentation**
+- `;;;;` for file headers, copyright and licence; `;;;` for descriptive text; `;;` for a comment on the code that follows; `;` for an inline comment inside code.
+- Give every definition a docstring: functions, macros, generic functions and methods, classes and each of their slots (`:documentation`), and global variables. Missing or out-of-date documentation counts as a bug.
+- Make the code clear enough to need few comments, then document it briefly anyway.
+
+**Structure**
+- Break logic into small, focused, reusable functions; pull general logic (sorting inside a summing function, say) out into its own function.
+- Pick one dominant paradigm per program. When mixing them: pure functions for computation and transformation; macros only for compile-time code transformation, with their logic kept in functions; CLOS classes and methods for state and side effects.
+
+**Portability and libraries**
+- Write code that runs across implementations and platforms; when a problem needs implementation-specific code, find out how to make it work elsewhere too, looking at how established portable libraries do it.
+- Don't assume 64-bit; document any feature that needs it and offer an alternative.
+- Test on every implementation and platform available.
+- Use an existing library from Quicklisp, ocicl or Ultralisp rather than reinventing it, and package reusable code as libraries loadable through Quicklisp.
+
+**Precedence**
+- The rule against defining custom definer macros (`define-*` or `def*` style) unless the user asks overrides the guide's advice to abstract repeated patterns into macros.
+- The guide calls itself suggestions rather than rules. Treat it as the default here, and say when and why you depart from it.
+
 ## How to answer
 
+- Lay out and document all code by "Code style" above.
 - Lead with the standard: link the HyperSpec entry and say whether the behaviour is required, "should", undefined or implementation-dependent.
 - Write portable code unless the user asks for a specific implementation; mark anything that isn't portable.
 - For libraries, give the Quicklisp system name and the dist you checked; say when something comes from Ultralisp instead.
@@ -124,3 +165,4 @@ A Quicklisp-compatible dist built from projects' source repositories, updated ev
 - **Maintainer:** the Phoeron
 - **License:** MIT
 - **Snapshot:** sources verified 2026-11-28; Quicklisp dist 2026-11-29.
+- **Style rules:** paraphrased from LLTHW Exercise 1.1.7 in thephoeron/LLTHW, commit `469f87c` (book text CC BY-ND 4.0), with its author's permission, 2026-12-20.
