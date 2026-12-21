@@ -20,6 +20,12 @@ Checked 2026-12-21:
 | **LispWorks IDE** | see the lispworks skill | Built in, with its own editor, debugger and tools; manuals `ide-*` and `editor-*`. |
 | **CCL's Cocoa IDE** | see the ccl skill | macOS only. |
 
+## Sources, ranked
+
+1. **Each editor's manual and README**: installation, configuration and key bindings.
+2. **Each server's backend directory** (`swank/` in SLIME, `slynk/backend/` in SLY): which implementations it supports.
+3. **The implementation's skill and manual**, for implementation IDEs.
+
 ## Ground rules
 
 1. **Match the backend to the implementation:** check that Swank or Slynk has a backend for the user's implementation (the lists above come from the source trees), and that their editor integration supports it (Alive: SBCL only).
