@@ -1,6 +1,6 @@
 ---
 name: "ultralisp"
-description: "Use for Ultralisp: adding its dist to Quicklisp or Qlot, checking what it currently contains, how it picks up project changes, and when to use it instead of the Quicklisp dist. For Quicklisp itself, use the quicklisp skill."
+description: "Use for Ultralisp: checking what it currently contains, how it picks up project changes, when to use it instead of the Quicklisp dist, and where its site covers adding its dist to Quicklisp or Qlot. For Quicklisp itself, use the quicklisp skill."
 ---
 
 # Ultralisp
@@ -22,13 +22,12 @@ Active. The site says it updates every 5 minutes; it listed 2,446 projects and s
 
 1. **Never state from memory what Ultralisp contains, or which version is current.** Fetch `ultralisp.txt` and the indexes it names, every time.
 2. **Prefer the Quicklisp dist for stable, curated releases.** Use Ultralisp for libraries or versions not yet in Quicklisp, and say so.
-3. **Plain HTTP:** Quicklisp's client doesn't support HTTPS yet, so use `http://dist.ultralisp.org/`.
+3. **Don't give setup inline.** Point to the site's instructions (below), so the user follows Ultralisp's own current form.
 
 ## Using it
 
-- **With Quicklisp:** `(ql-dist:install-dist "http://dist.ultralisp.org/" :prompt nil)`. Ultralisp then sits alongside the `quicklisp` dist. When both provide a system, Quicklisp's dist preference decides which loads (see the quicklisp skill).
-- **With Qlot:** add `dist ultralisp http://dist.ultralisp.org/` to the beginning of the `qlfile`.
-- **With CLPM:** a `clpmfile` source `(:source "ultralisp" :url "https://clpi.ultralisp.org/" :type :clpi)`.
+- **Adding the dist to Quicklisp or Qlot:** the "How to use it?" section of `https://ultralisp.org/`. Once added, Ultralisp sits alongside the `quicklisp` dist, and when both provide a system, Quicklisp's dist preference decides which loads (see the quicklisp skill).
+- **One library only, with Qlot:** prefer `qlot add ultralisp NAME` to adding the whole dist (see the qlot skill).
 
 ## The dist file
 
@@ -50,7 +49,7 @@ So a project that doesn't load cleanly isn't updated in the dist, even if its re
 
 ## How to answer
 
-- Give the exact `install-dist` form or `qlfile` line.
+- For adding the dist, link the "How to use it?" section of `https://ultralisp.org/` rather than giving the form.
 - Say which Ultralisp dist version you checked, and that it will likely have changed by the time the user reads the answer.
 - When recommending a library from Ultralisp, say that it isn't in the Quicklisp dist (or which older release is there) and that Ultralisp is less curated.
 

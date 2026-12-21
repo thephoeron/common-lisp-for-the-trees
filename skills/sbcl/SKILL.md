@@ -30,7 +30,7 @@ Active. Latest release 2.6.11 (2026-11-29; checked 2026-12-21). Releases come ab
 
 - **Toplevel options:** `--script FILE` (run a file and exit, no init files), `--non-interactive` (exit on error instead of entering the debugger), `--eval FORM`, `--load FILE`, `--no-sysinit`, `--no-userinit`.
 - **Runtime options** come first: `--dynamic-space-size MB` (heap size), `--control-stack-size MB`, `--core FILE`.
-- **Init files:** `~/.sbclrc` per user (Quicklisp and ocicl add their lines here).
+- **Init files:** see the manual's sections on the command line and initialization files. For what a package manager adds to them, link that tool's own setup instructions (see its skill).
 - **Saving an image:** `sb-ext:save-lisp-and-die` writes a core, or with `:executable t` a standalone executable, using `:toplevel` for the entry function. It must run in a Lisp with only one thread. See the delivery skill.
 - **Exiting:** `sb-ext:exit`. Command-line arguments: `sb-ext:*posix-argv*`.
 

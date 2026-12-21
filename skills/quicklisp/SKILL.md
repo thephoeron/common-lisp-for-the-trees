@@ -1,6 +1,6 @@
 ---
 name: "quicklisp"
-description: "Use for Quicklisp: installing the client, loading and finding systems, dists and their indexes, local projects, checking whether a library is in the current dist or pending, finding a project's source, and submitting a project. For Ultralisp, use the ultralisp skill; for the language itself, the common-lisp skill."
+description: "Use for Quicklisp: loading and finding systems, dists and their indexes, local projects, checking whether a library is in the current dist or pending, finding a project's source, submitting a project, and where its site covers installing the client. For Ultralisp, use the ultralisp skill; for the language itself, the common-lisp skill."
 ---
 
 # Quicklisp
@@ -28,21 +28,17 @@ Active. Latest dist `2026-11-29`; latest client commit 2026-12-18 (checked 2026-
 
 ## The client
 
-Install (from `https://www.quicklisp.org/beta/`):
-1. Download `https://beta.quicklisp.org/quicklisp.lisp`. Optionally verify it against `quicklisp.lisp.asc` with the release key at `https://beta.quicklisp.org/release-key.txt` (key ID `028B5FF7`).
-2. Load it, for example `sbcl --load quicklisp.lisp`.
-3. Evaluate `(quicklisp-quickstart:install)`. It installs into `~/quicklisp/` by default.
-4. Optionally evaluate `(ql:add-to-init-file)` to load Quicklisp at startup. Otherwise load `~/quicklisp/setup.lisp`.
+**Setup:** don't give it inline. Point to `https://www.quicklisp.org/beta/`: its "Installation" section for installing the client (and verifying the download), and "Loading After Installation" for loading Quicklisp in later sessions.
 
 Main functions (package `ql`, checked against the client's `package.lisp`):
 - `quickload` (`:verbose t` for full output), `system-apropos`, `where-is-system`, `who-depends-on`, `uninstall`, `help`.
 - `update-dist`, `update-all-dists`, `update-client`.
 - Local projects: `register-local-projects`, `*local-project-directories*`, `list-local-systems`.
 
-Dists (package `ql-dist`): `all-dists`, `find-dist`, `install-dist`, `uninstall-dist`, `enable`, `disable`, `enabledp`, `preference`, `available-versions`, `version`.
-- `install-dist` takes a distinfo URL and `&key prompt replace`. Passing `:replace t` with an older version's distinfo URL is how to go back to an earlier dist.
+Dists (package `ql-dist`): `all-dists`, `find-dist`, `enable`, `disable`, `enabledp`, `preference`, `available-versions`, `version`.
 - `available-versions` lists a dist's published versions.
-- When several dists provide the same system, the one with the highest `preference` wins (a number, stored in a `preference.txt` file and settable with `setf`).
+- When several dists provide the same system, the one with the highest `preference` wins.
+- **Adding a dist, or going back to an earlier dist version:** point to the "Basic Commands" section of `https://www.quicklisp.org/beta/` ("To go back to a previous set of libraries") and the dist's own instructions, rather than giving the forms inline.
 
 **Local projects:** a project placed in `~/quicklisp/local-projects/` (by default; see `*local-project-directories*`) loads with `quickload`, and takes precedence over the dist's copy of the same system. Any system ASDF can find also loads with `quickload`, which fetches its missing dependencies from the dists. If a new local project isn't found, call `(ql:register-local-projects)` to rebuild the index.
 
@@ -60,7 +56,7 @@ Dists (package `ql-dist`): `all-dists`, `find-dist`, `install-dist`, `uninstall-
 - **Where does a project's source come from?** Read `projects/<name>/source.txt` in quicklisp-projects. Its first word is the fetch method, then the location: most use `git <url>`; others include `https`, `tagged-git`, `branched-git`, `latest-github-release`, `latest-github-tag`, `kmr-git`, `http`, `darcs` and `svn`.
 - **Is a project accepted but not yet released?** Search the quicklisp-projects issues first; it's faster than searching the `projects/` tree. An accepted project's "Please add" issue has the **`canbuild` label** (it loaded successfully) and stays **open until the dist that includes it is published**, so an open issue doesn't mean it was refused. To confirm, fetch `projects/<name>/source.txt` from the master branch, where accepted projects are added; then check that the current `releases.txt` has no line for it yet. It arrives with the next dist; until then, load it from its source as a local project.
 - **Which projects belong to an author?** Search `projects/*/source.txt` in quicklisp-projects for their account or host, then compare with the current `releases.txt`.
-- **Pin a project's libraries to a dist version:** install that version's distinfo with `(ql-dist:install-dist url :replace t)`, or for project-local pinning use Qlot.
+- **Pin a project's libraries to a dist version:** use Qlot for project-local pinning (see the qlot skill); for the whole installation, see "To go back to a previous set of libraries" on the Quicklisp page.
 
 ## Submitting a project
 
@@ -71,7 +67,7 @@ From the quicklisp-projects README:
 
 ## How to answer
 
-- Give the exact form to evaluate, with the system name in a string: `(ql:quickload "cl-ppcre")`.
+- Give the exact form to evaluate for using Quicklisp, with the system name in a string: `(ql:quickload "cl-ppcre")`. For installing it or adding dists, link the Quicklisp page instead.
 - Say which dist version you checked, and when a fact may change with the next dist.
 - When a library isn't in Quicklisp, say so, and suggest Ultralisp (see the ultralisp skill), ocicl, or loading it as a local project.
 

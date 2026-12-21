@@ -1,6 +1,6 @@
 ---
 name: "ocicl"
-description: "Use for ocicl: installing and setting it up, project-local and global systems, ocicl.csv, installing from the registry or from git, listing and diffing versions, private registries, and its linter, SBOM and template commands. For Quicklisp or Ultralisp, use those skills."
+description: "Use for ocicl: project-local and global systems, ocicl.csv, installing from the registry or from git, listing and diffing versions, its linter, SBOM and template commands, and where its README covers installation, setup and configuration. For Quicklisp or Ultralisp, use those skills."
 ---
 
 # ocicl
@@ -24,20 +24,25 @@ Active. Latest release tag `v2.21.0`; latest commit 2026-12-19 (checked 2026-12-
 
 1. **Never state from memory whether a system is in ocicl or which versions exist.** Check the system list, or run `ocicl list SYSTEM`.
 2. **Check the command against the installed version.** Commands and options change between releases; prefer `ocicl COMMAND --help` when the user has ocicl.
-3. **Say which scope is in play:** project-local (the default), global (`--global`), or local-only (`OCICL_LOCAL_ONLY`).
-4. **Keep TLS verification on.** Mention `--insecure` (`-k`) or `OCICL_INSECURE=1` only for testing, and fix the CA instead with `OCICL_CA_FILE` or `OCICL_CA_DIR`.
+3. **Say which scope is in play:** project-local (the default), global, or local-only.
+4. **Don't give setup or configuration steps inline.** Point to the README section that covers the user's question (below), so the user follows ocicl's own current instructions.
 
-## Setup
+## Setup and configuration
 
-- Install with a Linux package, Homebrew, MacPorts, or from source (README, "Installation").
-- Run `ocicl setup`. It's mandatory: it installs `ocicl-runtime` and prints the lines to add to the Lisp startup file (`~/.sbclrc`, `~/.eclrc`, `~/.abclrc` or `~/.roswell/init.lisp`). Those lines load the runtime and add the current directory to ASDF's source registry. `ocicl setup GLOBALDIR` sets the global directory, and `--registry` with `setup` saves an alternate registry.
-- After setup, loading a missing system through ASDF, as in `(asdf:load-system :str)`, makes the runtime call `ocicl` to download it. Set `ocicl-runtime:*download*` to nil to stop that.
+All in the README, `https://github.com/ocicl/ocicl`:
+- **Installing ocicl:** "Installation" (Linux packages, Homebrew, MacPorts, from source).
+- **Setting up the runtime in a Lisp:** "Setup" and "Lisp Usage".
+- **Scope settings:** "ocicl Scope", with "Global (--global)", "Local-Only Mode" and "Custom Systems Directory".
+- **Registries:** "Using an Alternate Registry" and "Registry Authentication".
+- **Network:** "Proxy Configuration", "TLS Verification" and "Advanced TLS Troubleshooting".
+- **Linter settings:** "Code Linting".
+- **Problems:** "Tips and Troubleshooting".
 
 ## Project files
 
 - `ocicl.csv` maps each system to its OCI artifact (by digest) and its `.asd` file. **Commit it**; never commit the `ocicl/` directory, which ocicl rebuilds from `ocicl.csv`.
 - `ocicl/` holds the downloaded systems.
-- **Scope:** systems go in the current directory, unless a parent directory has an `ocicl.csv`, in which case they go in that parent's `ocicl/`. At load time the runtime looks locally first, then globally. `OCICL_LOCAL_ONLY=1` ignores parent directories and the global collection, for CI and reproducible builds.
+- **Scope:** systems go in the current directory, unless a parent directory has an `ocicl.csv`, in which case they go in that parent's `ocicl/`. At load time the runtime looks locally first, then globally. Local-only mode ignores parent directories and the global collection, for CI and reproducible builds (README, "Local-Only Mode").
 - `(ocicl-runtime:system-list)` lists every downloaded system, local and global.
 
 ## Commands
@@ -49,13 +54,9 @@ From the README's help text; check `ocicl --help` for the installed version:
 - `remove [SYSTEM]...`: refuses when something depends on the system, unless `--force`.
 - `diff SYSTEM [VERSION [VERSION2]]` and `changes [SYSTEM[:VERSION]]...`: compare versions and show change summaries (LLM-generated, per the README).
 - `tree`, `clean` (remove directories not in `ocicl.csv`), `libyear` (dependency freshness), `collect-licenses`, `create-sbom [cyclonedx|spdx] [OUTPUT]`, `lint PATH...`, `new APP-NAME [TEMPLATE]`, `templates`, `update` (update ocicl itself), `version`.
-- Global options: `-g`/`--global`, `-r`/`--registry`, `-f`/`--force`, `-v`/`--verbose`, `-k`/`--insecure`, `-c`/`--color`.
+- Global options: see `ocicl --help`; the ones that change where or how ocicl fetches are covered under "Setup and configuration" above.
 
-**Installing from git:** `ocicl install git+URL[@REF][#PARAMS]`, where `@REF` is a branch, tag or commit and `#subdirectory=PATH` installs one directory of a monorepo. The system is recorded in `ocicl.csv` pinned to the resolved commit. Use it for unpublished or private projects.
-
-**Registries:** the default is `ghcr.io/ocicl`. Several registries can be listed in `ocicl-registry.cfg` in ocicl's data directory. Private registry credentials go in `${XDG_DATA_HOME}/ocicl/ocicl-credentials.cfg`, one `server login password` line each.
-
-**Proxies:** ocicl honours `HTTPS_PROXY`, `https_proxy`, `HTTP_PROXY`, `http_proxy` and `NO_PROXY`.
+**Installing from git:** `ocicl install git+URL[@REF][#PARAMS]`, where `@REF` is a branch, tag or commit and `#subdirectory=PATH` installs one directory of a monorepo. The system is recorded in `ocicl.csv` pinned to the resolved commit. Use it for unpublished projects.
 
 ## Recipes
 
@@ -66,7 +67,7 @@ From the README's help text; check `ocicl --help` for the installed version:
 
 ## How to answer
 
-- Give exact shell commands, and the startup-file lines from `ocicl setup` when setup is the issue.
+- Give exact commands for using ocicl. For installing, setting up or configuring it, link the README section instead.
 - Say which scope applies, and that `ocicl.csv` is what to commit.
 - When the user's implementation isn't on ocicl's list, say so plainly and offer Quicklisp or Qlot instead.
 
