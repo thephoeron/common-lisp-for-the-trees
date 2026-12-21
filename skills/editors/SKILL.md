@@ -29,18 +29,18 @@ Checked 2026-12-21:
 ## Ground rules
 
 1. **Match the backend to the implementation:** check that Swank or Slynk has a backend for the user's implementation (the lists above come from the source trees), and that their editor integration supports it (Alive: SBCL only).
-2. **Load the project's dependencies the project's way:** with Qlot, start the editor's Lisp through `qlot exec` (see the qlot skill); with ocicl, make sure the startup file has the lines from `ocicl setup`.
-3. **Check the editor's own manual** for key bindings and configuration; don't give them from memory.
+2. **Load the project's dependencies the project's way:** with Qlot, through its README's "Working with SLIME" section (see the qlot skill); with ocicl, through its README's "Setup" (see the ocicl skill).
+3. **Link the editor's own manual** for installation, key bindings and configuration; don't give them inline or from memory.
 
 ## Recipes
 
-- **Emacs with Quicklisp:** install SLIME or SLY from the Emacs package archive, set `inferior-lisp-program` to the Lisp to run (for example `"sbcl"`), and start with `M-x slime` or `M-x sly`. Quicklisp's `quicklisp-slime-helper` is another route for SLIME.
-- **Project-local REPL with Qlot:** follow Qlot's README section "Working with SLIME" for the user's editor.
+- **Emacs:** link the installation chapter of the SLIME or SLY manual; both install from the Emacs package archives.
+- **Project-local REPL with Qlot:** link Qlot's README section "Working with SLIME" for the user's editor.
 - **LispWorks:** use the LispWorks IDE, or SLIME or SLY through their LispWorks backends.
 
 ## How to answer
 
-- Ask which editor and implementation the user runs, then give set-up steps for that pair.
+- Ask which editor and implementation the user runs, then link the set-up instructions for that pair.
 - Say when a combination isn't supported, and offer the closest one that is.
 
 ## About this skill
