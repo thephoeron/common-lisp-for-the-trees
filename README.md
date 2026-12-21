@@ -5,7 +5,9 @@ A Claude plugin of targeted skills for the Common Lisp ecosystem, so that Claude
 Each skill covers one part of everyday Lisp development and says where to look and how to verify, rather than copying its sources:
 
 - `common-lisp`: the ANSI standard through the HyperSpec, portable code, community libraries, and the house code style from *Learn Lisp The Hard Way*.
-- `lispworks`: LispWorks Enterprise 8.1 on Windows, for implementation-specific work.
+- `lispworks`: LispWorks 8.1.x on every platform and edition, including the Android and iOS runtimes, for implementation-specific work.
+- `quicklisp`: the Quicklisp client and dists, local projects, and how to check what a dist contains, where a project's source comes from, and what's pending.
+- `ultralisp`: the Ultralisp dist, how changes get into it, and when to use it instead of Quicklisp.
 
 Skills for the other implementations, package managers, build tools, portability layers, testing, editors and delivery are planned in [ROADMAP.md](ROADMAP.md).
 
