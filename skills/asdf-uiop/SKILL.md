@@ -52,7 +52,7 @@ Active. Latest release tag `3.3.7.4` (June 2025); the 3.3.7 release was January 
 
 ## Finding systems
 
-- **Default locations:** `~/common-lisp/` (ASDF 3.1.2 and later) and the XDG data directories. Configure more in `~/.config/common-lisp/source-registry.conf.d/`, or with the `CL_SOURCE_REGISTRY` environment variable.
+- **Default locations:** `~/common-lisp/` (ASDF 3.1.2 and later) and the XDG data directories. For other locations, link the manual's "Configuring ASDF to find your systems" (section 4.1) and "Controlling where ASDF searches for systems" (chapter 8) rather than giving the configuration inline.
 - After adding a system while Lisp is running, call `(asdf:clear-configuration)` or `(asdf:clear-source-registry)` so ASDF looks again.
 - Prefer the source registry to pushing onto `asdf:*central-registry*`.
 
