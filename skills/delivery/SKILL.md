@@ -11,6 +11,12 @@ Delivering a Common Lisp program usually means saving a Lisp image with the appl
 
 Checked 2026-12-21. The Deploy library moved from GitHub to Codeberg in August 2025 (`https://shinmera.com/projects/deploy`); its GitHub repository no longer receives updates. Deploy is in the Quicklisp dist `2026-11-29`.
 
+## Sources, ranked
+
+1. **The implementation's manual** (through its skill in this plugin): the native way to save images and build executables.
+2. **The ASDF manual**: `program-op`, `image-op` and `uiop:dump-image` (see the asdf-uiop skill).
+3. **Deploy's documentation**, at its Codeberg home.
+
 ## Per implementation
 
 Load that implementation's skill for details:
