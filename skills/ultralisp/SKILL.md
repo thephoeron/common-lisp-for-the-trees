@@ -45,7 +45,7 @@ So a project that doesn't load cleanly isn't updated in the dist, even if its re
 
 - **Is a library in Ultralisp now?** Fetch `ultralisp.txt`, then search the `releases.txt` and `systems.txt` it names. Or search on `https://ultralisp.org/`.
 - **Ultralisp or Quicklisp for a library?** Check the Quicklisp dist first (quicklisp skill). If it's missing there, or its release there is too old, use Ultralisp and say why.
-- **Add a project:** sign in at `https://ultralisp.org/` and add it from the site's "Add projects from GitHub or other forges" page (`https://ultralisp.org/github`). That page couldn't be read when this skill was written, so check it for the current steps before describing them.
+- **Add a project:** the project's maintainer does this themselves on `https://ultralisp.org/`; link the site rather than describing the steps.
 
 ## How to answer
 

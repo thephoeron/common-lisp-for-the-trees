@@ -60,8 +60,7 @@ Dists (package `ql-dist`): `all-dists`, `find-dist`, `enable`, `disable`, `enabl
 
 ## Submitting a project
 
-From the quicklisp-projects README:
-- **Open an issue** on `https://github.com/quicklisp/quicklisp-projects/issues`, not a pull request, with a short description of what the project is for and where to fetch its source.
+The project's maintainer submits it themselves; link the quicklisp-projects README, `https://github.com/quicklisp/quicklisp-projects`, for the steps. From that README:
 - The project needs a README, and its system definitions need `:description`, `:author` and `:license`.
 - Background: the blog posts "Getting a library into Quicklisp" and "Some problems when adding libraries to Quicklisp" (both January 2015), linked from that README.
 
