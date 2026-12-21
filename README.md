@@ -4,12 +4,32 @@ A Claude plugin of targeted skills for the Common Lisp ecosystem, so that Claude
 
 Each skill covers one part of everyday Lisp development and says where to look and how to verify, rather than copying its sources:
 
-- `common-lisp`: the ANSI standard through the HyperSpec, portable code, community libraries, and the house code style from *Learn Lisp The Hard Way*.
-- `lispworks`: LispWorks 8.1.x on every platform and edition, including the Android and iOS runtimes, for implementation-specific work.
-- `quicklisp`: the Quicklisp client and dists, local projects, and how to check what a dist contains, where a project's source comes from, and what's pending.
-- `ultralisp`: the Ultralisp dist, how changes get into it, and when to use it instead of Quicklisp.
+**The language**
 
-Skills for the other implementations, package managers, build tools, portability layers, testing, editors and delivery are planned in [ROADMAP.md](ROADMAP.md).
+- `common-lisp`: the ANSI standard through the HyperSpec, portable code, community libraries, and the house code style from *Learn Lisp The Hard Way*. Load it first; the other skills defer to it.
+
+**Implementations**, for implementation-specific code:
+
+- Active: `sbcl`, `ccl`, `ecl`, `abcl`, `clasp`, `lispworks` (every platform and edition, including the Android and iOS runtimes), `allegro-cl`, `cmucl`, `mezzano`, `genera`, `miser`.
+- In development as modules: `sicl`.
+- Dormant or slow-moving: `clisp`, `gcl`, `mkcl`, `corman-cl`, `scieneer-cl`.
+
+**Package managers**
+
+- `quicklisp`: the client and dists, local projects, and checking what a dist contains and what's pending.
+- `ultralisp`: the Ultralisp dist and when to use it instead of Quicklisp.
+- `ocicl`: the ocicl package manager.
+- `qlot`: project-local dependencies with Qlot.
+
+**Ecosystem**
+
+- `asdf-uiop`: system definitions, building and loading with ASDF, and UIOP.
+- `portability-layers`: CFFI, bordeaux-threads, closer-mop, usocket, the trivial-* libraries and others.
+- `testing`: test frameworks, including cl-falsify, FiveAM and Parachute, and running tests through ASDF and CI.
+- `editors`: SLIME, SLY, Lem, Alive and the implementation IDEs.
+- `delivery`: executables and images on each implementation, `program-op` and Deploy.
+
+Each skill records when its facts were last checked. [ROADMAP.md](ROADMAP.md) describes the shared outline and how skills are kept up to date.
 
 ## Install
 
