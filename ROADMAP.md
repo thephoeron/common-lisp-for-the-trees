@@ -67,12 +67,12 @@ When `quicklisp` and `ultralisp` land, their sections in `common-lisp` (Tier 2) 
 
 | Item | Covers |
 |---|---|
-| `.claude-plugin/marketplace.json` | Makes the repo its own marketplace, so the plugin installs straight from GitHub with `/plugin install common-lisp-for-the-trees --marketplace thephoeron/common-lisp-for-the-trees`; the README gets that install line |
+| Marketplace listing | **Done.** Listed in the `thephoeron` marketplace ([thephoeron/claude-plugins](https://github.com/thephoeron/claude-plugins)), pinned to each release; the README has the install lines. Each release: tag it here, then update the entry's `ref` and `sha` there |
 | `.claude-plugin/icon.png` | A square PNG, 512 to 2048 px on each side and under 2 MB, set as `icon` in `plugin.json`, for a listing in Anthropic's plugin directory |
 
 ## Order of work
 
-1. The marketplace file and install line, then the icon.
+1. The icon (the marketplace listing is done).
 2. Package managers, starting with `quicklisp` and `ultralisp`, since they move existing content out of `common-lisp`.
 3. `asdf-uiop`.
 4. Implementations, starting with the most used: `sbcl`, `ccl`, `ecl`, `abcl`, `clasp`, `allegro-cl`; then the rest.
