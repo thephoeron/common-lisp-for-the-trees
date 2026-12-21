@@ -1,6 +1,6 @@
 ---
 name: "ocicl"
-description: "Use for ocicl: project-local and global systems, ocicl.csv, installing from the registry or from git, listing and diffing versions, its linter, SBOM and template commands, and where its README covers installation, setup and configuration. For Quicklisp or Ultralisp, use those skills."
+description: "Use for ocicl: project-local and global systems, ocicl.csv, installing systems, listing and diffing versions, its linter, SBOM and template commands, and where its README covers installation, setup and configuration. For Quicklisp or Ultralisp, use those skills."
 ---
 
 # ocicl
@@ -32,9 +32,8 @@ Active. Latest release tag `v2.21.0`; latest commit 2026-12-19 (checked 2026-12-
 All in the README, `https://github.com/ocicl/ocicl`:
 - **Installing ocicl:** "Installation" (Linux packages, Homebrew, MacPorts, from source).
 - **Setting up the runtime in a Lisp:** "Setup" and "Lisp Usage".
-- **Scope settings:** "ocicl Scope", with "Global (--global)", "Local-Only Mode" and "Custom Systems Directory".
-- **Registries:** "Using an Alternate Registry" and "Registry Authentication".
-- **Network:** "Proxy Configuration", "TLS Verification" and "Advanced TLS Troubleshooting".
+- **Scope:** "ocicl Scope".
+- **Anything else about configuring ocicl:** the README's table of contents.
 - **Linter settings:** "Code Linting".
 - **Problems:** "Tips and Troubleshooting".
 
@@ -48,21 +47,19 @@ All in the README, `https://github.com/ocicl/ocicl`:
 ## Commands
 
 From the README's help text; check `ocicl --help` for the installed version:
-- `install [SYSTEM[:VERSION]|git+URL]...`: with no arguments, install everything in `ocicl.csv`. With no version and the system already present, it does nothing unless `--force` is given; with a version (including `latest`), it always downloads.
+- `install [SYSTEM[:VERSION]]...`: with no arguments, install everything in `ocicl.csv`. With no version and the system already present, it does nothing unless `--force` is given; with a version (including `latest`), it always downloads.
 - `latest [SYSTEM]...`: update to the latest versions.
 - `list SYSTEM...`: list available versions. A version label without a release tag is the build date and commit hash, such as `20230511-b3af9c0`.
 - `remove [SYSTEM]...`: refuses when something depends on the system, unless `--force`.
 - `diff SYSTEM [VERSION [VERSION2]]` and `changes [SYSTEM[:VERSION]]...`: compare versions and show change summaries (LLM-generated, per the README).
 - `tree`, `clean` (remove directories not in `ocicl.csv`), `libyear` (dependency freshness), `collect-licenses`, `create-sbom [cyclonedx|spdx] [OUTPUT]`, `lint PATH...`, `new APP-NAME [TEMPLATE]`, `templates`, `update` (update ocicl itself), `version`.
-- Global options: see `ocicl --help`; the ones that change where or how ocicl fetches are covered under "Setup and configuration" above.
-
-**Installing from git:** `ocicl install git+URL[@REF][#PARAMS]`, where `@REF` is a branch, tag or commit and `#subdirectory=PATH` installs one directory of a monorepo. The system is recorded in `ocicl.csv` pinned to the resolved commit. Use it for unpublished projects.
+- Global options: see `ocicl --help`.
 
 ## Recipes
 
 - **Is a system in ocicl?** Search the system list, or run `ocicl list SYSTEM`.
 - **Pin a project's dependencies:** run `ocicl install` for each, then commit `ocicl.csv`. Others run `ocicl install` with no arguments to get the same versions.
-- **A system isn't in ocicl:** request it at `https://github.com/ocicl/request-system-additions-here`, or install it with `ocicl install git+URL`.
+- **A system isn't in ocicl:** request it at `https://github.com/ocicl/request-system-additions-here`, or use Quicklisp or Qlot if it's there.
 - **ocicl, Quicklisp or Qlot?** ocicl gives signed, per-system versions, project-local by default, but its runtime is listed for fewer implementations. Quicklisp gives tested dist snapshots on any implementation. Qlot gives project-local pinning on top of Quicklisp dists. Ask which implementation the user runs before choosing.
 
 ## How to answer
