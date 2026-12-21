@@ -7,6 +7,16 @@ description: "Use for LispWorks-specific work in LispWorks 8.1.x on any platform
 
 Covers LispWorks 8.1.x on every desktop platform and in every edition, plus LispWorks for Android Runtime and LispWorks for iOS Runtime. When the code is LispWorks-specific, prefer LispWorks facilities (CAPI, MP, FLI, COMM, Delivery, and the edition's own modules) to portable libraries, unless the user asks for portability.
 
+## Status
+
+Commercial and maintained. Latest release **LispWorks 8.1.2** (December 2025), a patch release for all 8.1 platforms (checked 2026-12-21). Check the news page before saying what's current (ground rule 3).
+
+## Sources, ranked
+
+1. **The LispWorks 8.1 manuals**, `https://www.lispworks.com/documentation/lw81/`, in the edition for the user's platform (see the manual map below).
+2. **The 8.1 Release Notes and Installation Guide** (`rnig/rnig.htm`): what changed, and what's version-, edition- or platform-specific.
+3. **LispWorks news and product pages**, `https://www.lispworks.com/news/index.html` and `https://www.lispworks.com/products/`: releases, editions and add-ons.
+
 ## The user's setup
 
 Many answers depend on the user's platform, edition and add-ons. Before answering a question that depends on them, look for the user's LispWorks setup in what you know of the user (their memory or preferences):
@@ -228,3 +238,10 @@ Every symbol named in this section appears in the 8.1 reference indexes. Lambda 
 - Write LispWorks-idiomatic code and use package-qualified symbols (`mp:`, `capi:`, `fli:`, `comm:`, `sql:`, `kw:`, `com:`) unless the code is in a package that uses them.
 - Link the specific manual page you relied on, in the edition for the user's platform.
 - When something is version-, edition- or platform-sensitive (delivery, FLI types, SSL, ODBC, mobile), say so and point to the 8.1 Release Notes (`rnig/rnig.htm`).
+
+## About this skill
+
+- **Author:** Claude (Anthropic)
+- **Maintainer:** the Phoeron
+- **License:** MIT
+- **Snapshot:** checked 2026-12-21 against the LispWorks 8.1 manuals, release notes and news page.
