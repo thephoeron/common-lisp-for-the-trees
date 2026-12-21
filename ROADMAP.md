@@ -51,7 +51,7 @@ Each skill's **Status** section records whether the project is active, dormant o
 | `ocicl` | The ocicl package manager |
 | `qlot` | Project-local dependencies with Qlot |
 
-When `quicklisp` and `ultralisp` land, their sections in `common-lisp` (Tier 2) move into them, and `common-lisp` keeps a pointer to each. That is a change to existing design, so it goes in its own pull request for review.
+The Quicklisp and Ultralisp sections of `common-lisp` (Tier 2) moved into their own skills in 0.2.0, and `common-lisp` keeps a pointer to each.
 
 ## Ecosystem
 
@@ -72,7 +72,7 @@ When `quicklisp` and `ultralisp` land, their sections in `common-lisp` (Tier 2) 
 
 ## Order of work
 
-1. Package managers: `ocicl` and `qlot` (`quicklisp` and `ultralisp` are done; moving their sections out of `common-lisp` is a separate pull request).
+1. Package managers: `ocicl` and `qlot` (`quicklisp` and `ultralisp` are done, and `common-lisp` points to them).
 2. `asdf-uiop`.
 3. Implementations, starting with the most used: `sbcl`, `ccl`, `ecl`, `abcl`, `clasp`, `allegro-cl`; then the rest.
 4. `portability-layers`, `testing`, `editors` and `delivery`.
