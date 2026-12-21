@@ -5,7 +5,7 @@ description: "Use for ocicl: project-local and global systems, ocicl.csv, instal
 
 # ocicl
 
-ocicl is a Common Lisp system manager that distributes libraries as OCI artifacts (the format container registries use) from `ghcr.io/ocicl`, signed with sigstore and fetched over TLS. A small `ocicl-runtime` library, loaded into your Lisp, finds and loads the systems the `ocicl` command-line tool manages. Systems are project-local by default. The same tool also lints code, collects licences, writes SBOMs and scaffolds new projects.
+ocicl is a Common Lisp system manager that distributes libraries as signed OCI artifacts. A small `ocicl-runtime` library, loaded into your Lisp, finds and loads the systems the `ocicl` command-line tool manages. Systems are project-local by default. The same tool also lints code, collects licences, writes SBOMs and scaffolds new projects.
 
 ## Status
 
@@ -30,7 +30,7 @@ Active. Latest release tag `v2.21.0`; latest commit 2026-12-19 (checked 2026-12-
 ## Setup and configuration
 
 All in the README, `https://github.com/ocicl/ocicl`:
-- **Installing ocicl:** "Installation" (Linux packages, Homebrew, MacPorts, from source).
+- **Installing ocicl:** "Installation".
 - **Setting up the runtime in a Lisp:** "Setup" and "Lisp Usage".
 - **Scope:** "ocicl Scope".
 - **Anything else about configuring ocicl:** the README's table of contents.
@@ -52,7 +52,7 @@ From the README's help text; check `ocicl --help` for the installed version:
 - `list SYSTEM...`: list available versions. A version label without a release tag is the build date and commit hash, such as `20230511-b3af9c0`.
 - `remove [SYSTEM]...`: refuses when something depends on the system, unless `--force`.
 - `diff SYSTEM [VERSION [VERSION2]]` and `changes [SYSTEM[:VERSION]]...`: compare versions and show change summaries (LLM-generated, per the README).
-- `tree`, `clean` (remove directories not in `ocicl.csv`), `libyear` (dependency freshness), `collect-licenses`, `create-sbom [cyclonedx|spdx] [OUTPUT]`, `lint PATH...`, `new APP-NAME [TEMPLATE]`, `templates`, `update` (update ocicl itself), `version`.
+- `tree`, `clean` (remove directories not in `ocicl.csv`), `libyear` (dependency freshness), `collect-licenses`, `create-sbom [cyclonedx|spdx] [OUTPUT]`, `lint PATH...`, `new APP-NAME [TEMPLATE]`, `templates`, `version`.
 - Global options: see `ocicl --help`.
 
 ## Recipes
