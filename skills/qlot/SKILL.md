@@ -24,13 +24,16 @@ Active. Latest tag and `qlot.asd` version `1.8.7`; latest commit 2026-12-20 (che
 1. **Commit `qlfile` and `qlfile.lock`; never commit `.qlot/`.**
 2. **The last matching dist in the `qlfile` wins.** When several dists provide a library, the one declared lower takes priority; pin a library to one dist with `ql-dist`.
 3. **Check the installed version's help** before giving options that may be newer than the user's Qlot.
-4. **Prefer the documented installer or Quicklisp/Roswell install** over unreviewed scripts, and say what the installer runs.
+4. **Don't give setup or configuration steps inline.** Point to the README section that covers the user's question (below), so the user follows Qlot's own current instructions.
 
-## Installing
+## Setup and configuration
 
-- Automatic installer (recommended by the README): `curl -L https://qlot.tech/installer | sh`. It needs `curl` or `wget` and `tar`; uninstall with `~/.qlot/qlot/scripts/qlot-uninstaller.sh`.
-- Also documented: via Roswell, via Quicklisp, manual install, from source, and Docker (README, "Installation").
-- If you keep projects under `~/common-lisp/`, ASDF may find libraries inside `.qlot/` by mistake. The README suggests not using that directory, or adding `(push ".qlot" asdf::*default-source-registry-exclusions*)` before `(asdf:initialize-source-registry)` in the init file. Roswell doesn't need this.
+All in the README, `https://github.com/fukamachi/qlot`:
+- **Installing Qlot:** "Installation" (an automatic installer, Roswell, Quicklisp, manual, from source, Docker). Say what an installer runs before the user runs it.
+- **Keeping ASDF from loading `.qlot/` by mistake** (when projects live under `~/common-lisp/`): "Optional settings".
+- **The shared cache:** "Shared Dependency Cache".
+- **Private repositories:** "Retrieving from private repository", under "`qlfile` syntax".
+- **Editors:** "Working with SLIME" (Lem, Emacs with SLIME or Sly, Vim/Neovim).
 
 ## Project files and commands
 
@@ -39,9 +42,9 @@ Active. Latest tag and `qlot.asd` version `1.8.7`; latest commit 2026-12-20 (che
 - `qlot update [PROJECT...]`: update from `qlfile` and rewrite `qlfile.lock`.
 - `qlot add SOURCE...`: add or replace a `qlfile` line and install. For example `qlot add mito`, `qlot add mito --latest`, `qlot add mito --upstream`, `qlot add fukamachi/datafly --branch stable`, `qlot add ultralisp egao1980-cl-idna`.
 - `qlot remove PROJECT...`: remove lines and reinstall.
-- `qlot exec COMMAND...`: run a command with the project's ASDF source registry, such as `qlot exec sbcl` or `qlot exec ros emacs`. Set `CL_SOURCE_REGISTRY` first to also use systems from other directories.
+- `qlot exec COMMAND...`: run a command with the project's ASDF source registry, such as `qlot exec sbcl` or `qlot exec ros emacs`.
 - `qlot bundle [--output DIR] [--exclude SYSTEM]`: copy every dependency into `.bundle-libs/` (by default), loadable with its `setup.lisp`, so the application runs without Qlot or Quicklisp.
-- `--no-cache` on `install` or `update` skips the shared cache in `~/.cache/qlot/`, which links dependencies between projects.
+- `--no-cache` on `install` or `update` skips the shared cache, which links dependencies between projects.
 - From a REPL (experimental): `qlot:init`, `qlot:install`, `qlot:add`, `qlot:update`, with `qlot:*project-root*`.
 
 ## `qlfile` syntax
@@ -51,8 +54,8 @@ One line per source: `<source> <project name> [args...]`. Sources:
 - `ultralisp <project> [<version>]`: the same, from Ultralisp.
 - `dist <distinfo URL> [<dist version>]`: add a whole dist, such as `dist http://dist.ultralisp.org/`.
 - `ql-dist <dist name> <project> [<version>]`: take a project from a dist declared elsewhere in the file, whatever the priorities.
-- `git <project> <url> [:ref SHA | :branch NAME | :tag NAME]`; private repos work through git's own SSH keys.
-- `github <user/repo> [:ref | :branch | :tag]`: uses GitHub's API and tarballs, no git needed. Set `GITHUB_TOKEN` to avoid rate limits.
+- `git <project> <url> [:ref SHA | :branch NAME | :tag NAME]`.
+- `github <user/repo> [:ref | :branch | :tag]`: uses GitHub's API and tarballs, no git needed.
 - `http <project> <url> [<md5>]`: a tarball.
 - `local <project> <directory>`: add a directory to ASDF's source registry.
 - `asdf <version>` (experimental): use a newer ASDF.
@@ -63,11 +66,11 @@ One line per source: `<source> <project name> [args...]`. Sources:
 - **Use Ultralisp for one library only:** `qlot add ultralisp NAME`, rather than adding the whole dist.
 - **Reproduce a build elsewhere:** commit `qlfile` and `qlfile.lock`, then run `qlot install` on the other machine.
 - **Deploy without Qlot:** `qlot bundle`, then load `.bundle-libs/setup.lisp`.
-- **A project-local REPL in SLIME or Sly:** follow the README's "Working with SLIME" section for the user's editor (Lem, Emacs with SLIME or Sly, Vim/Neovim).
+- **A project-local REPL in SLIME or Sly:** link the README's "Working with SLIME" section for the user's editor.
 
 ## How to answer
 
-- Give the exact `qlfile` line or `qlot` command.
+- Give the exact `qlfile` line or `qlot` command for using Qlot. For installing, setting up or configuring it, link the README section instead.
 - Say which dist or source a library will come from, given the file's order.
 - If the user runs an implementation other than SBCL or Roswell, say that the README doesn't cover it.
 
