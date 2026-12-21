@@ -22,6 +22,12 @@ Checked 2026-12-21 against the Quicklisp dist `2026-11-29`; the date is each fra
 | `1am` | 2014-11-06 | Minimal |
 | `check-it`, `cl-quickcheck` | 2015-07-09, 2020-06-10 | Property-based testing (old releases) |
 
+## Sources, ranked
+
+1. **Each framework's own repository and documentation**: API, how it reports failure, and ASDF integration.
+2. **The ASDF manual**: `test-op` and `test-system` (see the asdf-uiop skill).
+3. **The Quicklisp dist indexes and quicklisp-projects**: whether and when a framework is released (see the quicklisp skill).
+
 ## Ground rules
 
 1. **Wire tests into ASDF** so `asdf:test-system` runs them (pattern below), whichever framework is used.
