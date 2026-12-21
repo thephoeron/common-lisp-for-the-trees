@@ -31,21 +31,6 @@ Each skill covers one part of everyday Lisp development and says where to look a
 
 Each skill records when its facts were last checked. [ROADMAP.md](ROADMAP.md) describes the shared outline and how skills are kept up to date.
 
-## Install
-
-The plugin is listed in the `thephoeron` marketplace ([thephoeron/claude-plugins](https://github.com/thephoeron/claude-plugins)), pinned to its latest release. Add the marketplace once, then install:
-
-```text
-/plugin marketplace add thephoeron/claude-plugins
-/plugin install common-lisp-for-the-trees@thephoeron
-```
-
-On Claude Code 2.1.275 or later, one command does both:
-
-```text
-/plugin install common-lisp-for-the-trees --marketplace thephoeron/claude-plugins
-```
-
 ## Layout
 
 ```text

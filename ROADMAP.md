@@ -67,7 +67,7 @@ All **done (1.0.0)**.
 
 | Item | Covers |
 |---|---|
-| Marketplace listing | **Done.** Listed in the `thephoeron` marketplace ([thephoeron/claude-plugins](https://github.com/thephoeron/claude-plugins)), pinned to each release; the README has the install lines. Each release: tag it here, then update the entry's `ref` and `sha` there |
+| Marketplace listing | **Done.** Listed in the `thephoeron` marketplace ([thephoeron/claude-plugins](https://github.com/thephoeron/claude-plugins)), pinned to each release; that repository's README has the install lines. Each release: tag it here, then update the entry's `ref` and `sha` there |
 
 ## Keeping skills current
 
