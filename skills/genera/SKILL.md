@@ -30,7 +30,6 @@ Maintained, commercial. Latest release **Portable Genera 2.0.8 (2026-07-10)**, p
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against secondary sources (Wikipedia's Genera article, news of the non-commercial licence). Symbolics' own site wasn't read for this snapshot.

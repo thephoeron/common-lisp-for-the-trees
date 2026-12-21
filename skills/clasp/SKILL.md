@@ -36,7 +36,6 @@ Active. Latest release 3.0.1 (2026-06-24), after 3.0.0 (2026-06-18); 3.1.0 is pe
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the Clasp repository README and `RELEASE_NOTES.md`.

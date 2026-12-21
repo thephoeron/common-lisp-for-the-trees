@@ -29,7 +29,6 @@ Corman Lisp is a Common Lisp development environment for Windows on Intel proces
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the repository (commit `6ff6863`), its README and licence.

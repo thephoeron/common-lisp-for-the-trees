@@ -56,7 +56,6 @@ So a project that doesn't load cleanly isn't updated in the dist, even if its re
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the live dist file, ultralisp.org and the Ultralisp documentation.

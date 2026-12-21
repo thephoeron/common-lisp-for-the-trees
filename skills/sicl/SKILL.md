@@ -30,7 +30,6 @@ Active research and development; **not a complete implementation you can run pro
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the SICL repository README (commit `fce5770`).

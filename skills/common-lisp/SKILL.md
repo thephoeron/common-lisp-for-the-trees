@@ -217,8 +217,7 @@ Common Lisp has several kinds of macro, and a rule for one kind rarely holds for
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** sources verified 2026-11-28; Quicklisp dist 2026-11-29.
 - **Style rules:** paraphrased from LLTHW Exercise 1.1.7 in thephoeron/LLTHW, commit `469f87c` (book text CC BY-ND 4.0), with its author's permission, 2026-12-20.

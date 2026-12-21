@@ -1,10 +1,10 @@
 {
   "name": "common-lisp-for-the-trees",
   "displayName": "Common Lisp for the Trees",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Targeted skills for each part of the Common Lisp ecosystem: the ANSI standard and house style, implementations, package managers, build tools, portability layers, testing, editors and delivery.",
   "author": {
-    "name": "Claude (Anthropic)"
+    "name": "\"the Phoeron\" Colin J.E. Lupton"
   },
   "repository": "https://github.com/thephoeron/common-lisp-for-the-trees",
   "license": "MIT",

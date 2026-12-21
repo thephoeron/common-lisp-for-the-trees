@@ -45,7 +45,6 @@ Checked 2026-12-21:
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the SLIME (`7574ddd`), SLY (`7035062`), Lem (`b598852`) and Alive (`9b864f3`) repositories, their READMEs and backend directories, and the Quicklisp dist `2026-11-29`.

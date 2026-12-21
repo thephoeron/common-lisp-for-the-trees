@@ -72,7 +72,6 @@ From the README's help text; check `ocicl --help` for the installed version:
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the ocicl README at commit `532dedb` and the live system list.

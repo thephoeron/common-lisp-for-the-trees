@@ -29,7 +29,6 @@ MKCL is a full ANSI Common Lisp implementation, free software under the LGPL wit
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against mkcl.common-lisp.dev and the repository's tags.

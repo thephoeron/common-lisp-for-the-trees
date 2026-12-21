@@ -28,7 +28,6 @@ Scieneer Common Lisp is a commercial implementation from Scieneer Pty Ltd, first
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21; the vendor's site returned no content, so this skill rests on secondary sources (a 2002 release announcement and the CLiki note on the Python compiler).

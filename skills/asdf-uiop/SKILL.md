@@ -78,7 +78,6 @@ Checked against UIOP's source; look up lambda lists before use:
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against ASDF tag `3.3.7.4` (commit `acfaef0`), its manual and `doc/best_practices.md`.

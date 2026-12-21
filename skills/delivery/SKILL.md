@@ -52,7 +52,6 @@ Load that implementation's skill for details:
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the implementation skills in this plugin, ASDF's manual, the Deploy repository (commit `5ccede9`, before its move) and the Quicklisp dist `2026-11-29`.

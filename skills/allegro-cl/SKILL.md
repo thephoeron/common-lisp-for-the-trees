@@ -38,7 +38,6 @@ Active, commercial. Current version 11.0 (checked 2026-12-21). Platforms: Linux 
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against franz.com's product and download pages and the Allegro CL documentation on case modes and delivery.

@@ -73,7 +73,6 @@ One line per source: `<source> <project name> [args...]`. Sources:
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the Qlot README at commit `e6d1136`.

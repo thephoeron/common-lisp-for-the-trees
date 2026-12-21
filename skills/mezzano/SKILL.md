@@ -30,7 +30,6 @@ Active. Latest commit 2026-12-11 (checked 2026-12-21). Demo releases (tags `demo
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the Mezzano README (commit `ce6cc25`) and its tags.

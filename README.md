@@ -59,8 +59,7 @@ The plugin follows [Semantic Versioning 2.0.0](https://semver.org/). The current
 
 ## About this plugin
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** "the Phoeron" Colin J.E. Lupton
+- **Author:** "the Phoeron" Colin J.E. Lupton
 
 ## License
 

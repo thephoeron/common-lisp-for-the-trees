@@ -30,7 +30,6 @@ Active. Latest release **21f** (tagged 2025-10-01; checked 2026-12-21), with mon
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against cmucl.org, the repository's tags, and the 21f release notes.
