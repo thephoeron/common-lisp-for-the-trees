@@ -25,7 +25,7 @@ Sources rank in this order. Prefer the higher tier whenever it answers the quest
 3. **Separate standard from implementation.** When an answer depends on one implementation's behaviour (printing, `type-of`, error messages, restarts offered, extensions), say which implementation and version, and that the standard allows other behaviour. For implementation-specific features and libraries, defer to that implementation's manual, or to an implementation-specific skill if one is available.
 4. **Verify code by running it** when you can, and label the implementation and version that produced the output. Otherwise, say the output is unverified.
 5. **Link, don't copy, the HyperSpec.** Its terms permit only complete, unmodified copies, so never reproduce its pages or derived indexes. Link entries and paraphrase; quote only a short phrase where exact wording matters.
-6. **Mind freshness.** Quicklisp facts below are a dated snapshot; check them when stale (see Tier 2). Never answer from memory about Ultralisp's contents; always check it live.
+6. **Mind freshness.** Never state from memory which Quicklisp dist is current or what Quicklisp or Ultralisp contains; check live, as the quicklisp and ultralisp skills describe.
 
 ## Tier 1: The language standard
 
@@ -67,22 +67,11 @@ Sections worth knowing by number:
 
 ## Tier 2: Community libraries
 
-### Quicklisp
+### Quicklisp and Ultralisp
 
-The standard library manager. Its dist is a curated snapshot of libraries, released irregularly.
-
-- **Snapshot:** dist version `2026-11-29`, checked 2026-12-01. Earlier dists: 2026-01-01, 2025-06-22, 2024-10-12, 2023-10-21. Releases have recently been months apart.
-- **Staleness rule:** if more than about a month has passed since the check date above, fetch `http://beta.quicklisp.org/dist/quicklisp.txt` (its `version:` line is the current dist) before stating which dist is current or what it contains. The full history is `http://beta.quicklisp.org/dist/quicklisp-versions.txt`.
-- **Indexes for the current dist:** the `release-index-url` (`releases.txt`) and `system-index-url` (`systems.txt`) named in `quicklisp.txt`. Check them to confirm a library is in the dist, and at which release date.
-- **Client functions** (package `ql`): `quickload`, `system-apropos`, `where-is-system`, `who-depends-on`, `update-dist`, `update-all-dists`, `update-client`, `uninstall`.
-
-### Ultralisp
-
-A Quicklisp-compatible dist built from projects' source repositories, updated every five minutes. It's newer than Quicklisp, but less vetted.
-
-- **Always check live:** fetch `http://dist.ultralisp.org/ultralisp.txt` for the current version and index URLs. Never state from memory what Ultralisp contains or which version is current.
-- **Install:** `(ql-dist:install-dist "http://dist.ultralisp.org/" :prompt nil)`. With Qlot, add `dist ultralisp http://dist.ultralisp.org/` to the `qlfile`.
-- Prefer Quicklisp for stable, curated releases. Use Ultralisp for libraries or versions not yet in Quicklisp, and say so.
+- **Quicklisp**, the standard library manager: load the **quicklisp** skill for the client, its dists and indexes, local projects, and how to check what a dist contains or what's pending.
+- **Ultralisp**, a Quicklisp-compatible dist built from projects' repositories, newer but less curated: load the **ultralisp** skill.
+- Prefer the Quicklisp dist for stable, curated releases. Use Ultralisp for libraries or versions not yet in Quicklisp, and say so.
 
 ### Finding and judging libraries
 
