@@ -7,6 +7,12 @@ description: "Use every time you write Common Lisp code (LLTHW style rules), and
 
 A map of where to look and how to verify, for anyone writing Common Lisp. It is not a copy of any source: look things up, check them, and link what you relied on.
 
+## Status
+
+The language is defined by the ANSI standard (1994), which the HyperSpec presents; the standard is stable, so the HyperSpec stays the reference. Libraries and community resources change: the sources below were verified 2026-11-28, and what Quicklisp or Ultralisp contains must always be checked live (ground rule 6).
+
+## Sources, ranked
+
 Sources rank in this order. Prefer the higher tier whenever it answers the question:
 
 1. **The language standard:** the Common Lisp HyperSpec, and what the standard requires, permits or leaves undefined.
