@@ -11,6 +11,12 @@ The ANSI standard leaves threads, foreign calls, sockets, the metaobject protoco
 
 The libraries below were all in the Quicklisp dist `2026-11-29` (checked 2026-12-21); the date is each one's latest release there. Check the dist again before relying on a date (see the quicklisp skill).
 
+## Sources, ranked
+
+1. **Each library's own repository and documentation**: supported implementations, API, and changes.
+2. **The Quicklisp dist indexes**: system names and release dates (see the quicklisp skill).
+3. **The implementation's manual**, for the native facility a library wraps.
+
 ## Which library for what
 
 | Need | Library (Quicklisp system) | Latest release in the dist |
