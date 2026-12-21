@@ -108,7 +108,7 @@ Sections worth knowing by number:
 
 ## Code style (LLTHW Exercise 1.1.7)
 
-Every time you write Common Lisp code, follow the style guide in *Learn Lisp The Hard Way*, Exercise 1.1.7, "Common Lisp Style Guide": `https://github.com/thephoeron/LLTHW/blob/master/book/1-01-07-style-guide.md` (paraphrased below from commit `469f87c`, 2026-12-15). If the file has changed since, follow the current version and flag the difference. The precedence notes at the end settle conflicts.
+Every time you write Common Lisp code, follow the style guide in *Learn Lisp The Hard Way*, Exercise 1.1.7, "Common Lisp Style Guide": `https://github.com/thephoeron/LLTHW/blob/master/book/1-01-07-style-guide.md`. The rules below are paraphrased from commit `469f87c` (2026-12-15) and are complete as written; the link is their source, not something to fetch. The precedence notes at the end settle conflicts.
 
 **Load order.** Load this skill first whenever you write Common Lisp code. Then load the lispworks skill only for implementation-specific code (LispWorks features, libraries or behaviour). These style rules apply to that code too.
 
