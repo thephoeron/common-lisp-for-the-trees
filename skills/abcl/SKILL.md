@@ -40,7 +40,6 @@ Active, slow-moving. Latest version 1.9.2 (per abcl.org, checked 2026-12-21; no 
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against abcl.org and the ABCL 1.9.2 user manual.

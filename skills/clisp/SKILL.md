@@ -36,7 +36,6 @@ The last formal release is **2.49 (2010-07-07)**; development continued afterwar
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the GNU CLISP page, the GitLab project and the implementation notes' contents.

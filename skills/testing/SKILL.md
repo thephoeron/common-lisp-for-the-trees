@@ -75,7 +75,6 @@ With cl-falsify, whose `test-system` signals `thresholds-exceeded` so that `asdf
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the Quicklisp dist `2026-11-29` indexes, the quicklisp-projects issue tracker, and the cl-falsify README (commit `760210f`).

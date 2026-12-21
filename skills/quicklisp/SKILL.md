@@ -77,7 +77,6 @@ From the quicklisp-projects README:
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the live dist files, quicklisp-client commit `e60d733` and quicklisp-projects commit `3740405`.

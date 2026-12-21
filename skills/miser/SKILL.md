@@ -50,7 +50,6 @@ Bootstrap with SBCL or Clozure CL and a C11 compiler: `make release` gives `buil
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the Miser README at commit `5a50b61` (release `v0.3.0`).

@@ -30,7 +30,6 @@ Active, slow-moving. Latest stable release **2.7.1 (2025-04-11)**, the culminati
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the GCL 2.7.1 release announcement and notes, and distribution package pages. The GCL site and repository couldn't be fetched directly.

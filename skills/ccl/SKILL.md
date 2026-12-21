@@ -45,7 +45,6 @@ Active. Latest release 1.14 (tagged 2026-10-27; checked 2026-12-21). Its headlin
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the 1.14 release notes and tag, and the CCL manual. Running CCL to check its symbols was blocked in this environment, so names come from the manual only.

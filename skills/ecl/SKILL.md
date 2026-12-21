@@ -46,7 +46,6 @@ Active. Latest release 26.5.5 (2026-05-05; checked 2026-12-21). Maintained by Da
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against ecl.common-lisp.dev and the ECL manual.

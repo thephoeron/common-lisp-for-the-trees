@@ -52,7 +52,6 @@ The libraries below were all in the Quicklisp dist `2026-11-29` (checked 2026-12
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the Quicklisp dist `2026-11-29` indexes and the bordeaux-threads repository (commit `a44d59e`).

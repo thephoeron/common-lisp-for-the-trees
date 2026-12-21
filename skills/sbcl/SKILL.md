@@ -57,7 +57,6 @@ Active. Latest release 2.6.11 (2026-11-29; checked 2026-12-21). Releases come ab
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against sbcl.org (news, manual, platform table) and the symbols in a running SBCL 2.6.11.

@@ -241,7 +241,6 @@ Every symbol named in this section appears in the 8.1 reference indexes. Lambda 
 
 ## About this skill
 
-- **Author:** Claude (Anthropic)
-- **Maintainer:** the Phoeron
+- **Author:** the Phoeron
 - **License:** MIT
 - **Snapshot:** checked 2026-12-21 against the LispWorks 8.1 manuals, release notes and news page.
