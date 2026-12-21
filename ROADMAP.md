@@ -14,7 +14,7 @@ Every skill follows the same outline:
 4. **Ground rules:** check the sources before stating a detail; say which version a fact applies to; separate standard behaviour from this project's behaviour.
 5. **Content:** a map of the documentation and the facts most often needed, each verified against its source.
 6. **How to answer.**
-7. **About this skill:** author Claude (Anthropic), maintainer the Phoeron, licence MIT, and the snapshot date.
+7. **About this skill:** author the Phoeron, licence MIT, and the snapshot date.
 
 ## Implementations
 
