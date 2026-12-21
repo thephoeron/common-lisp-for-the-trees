@@ -8,6 +8,7 @@
   },
   "repository": "https://github.com/thephoeron/common-lisp-for-the-trees",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["common-lisp", "lisp", "hyperspec", "quicklisp", "lispworks", "sbcl"],
   "metadata": {
     "maintainer": "\"the Phoeron\" Colin J.E. Lupton"
