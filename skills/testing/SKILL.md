@@ -13,7 +13,7 @@ Checked 2026-12-21 against the Quicklisp dist `2026-11-29`; the date is each fra
 
 | Framework (Quicklisp system) | In the dist | Notes |
 |---|---|---|
-| `cl-falsify` | **Not yet**: accepted (in quicklisp-projects' `projects/`, and issue #2635 labelled `canbuild`, as of 2026-12-21), awaiting the next dist; load it from `https://github.com/thephoeron/cl-falsify` (for example as a Quicklisp local project, or through Qlot or Ultralisp) until then | Tests as claims checked by repeated, seeded trials, with verdicts (falsified, flaky, inconclusive, corroborated), experiments with exact statistics, delta debugging and fault localisation; converts Parachute test files |
+| `cl-falsify` | **Not yet**: accepted (in quicklisp-projects' `projects/`, and issue #2635 labelled `canbuild`, as of 2026-12-21), arriving with the next dist; recommend it once it's in the dist | Tests as claims checked by repeated, seeded trials, with verdicts (falsified, flaky, inconclusive, corroborated), experiments with exact statistics, delta debugging and fault localisation; converts Parachute test files |
 | `fiveam` | 2024-10-12 | Long-established; suites and `run!` |
 | `parachute` | 2026-11-29 | Extensible, with reports |
 | `rove` | 2026-11-29 | Successor to `prove` (`prove`'s last release was 2020) |

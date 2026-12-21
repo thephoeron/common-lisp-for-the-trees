@@ -21,7 +21,8 @@ Miser is an economical implementation of the full ANSI Common Lisp standard, fro
 
 1. **Check the version** (`miser --version`) and match it to the README for that release.
 2. **Check each `MISER-` package in the manual** before giving function names beyond those listed here.
-3. **Library support is still being worked out** in the community (Miser ports of CFFI and bordeaux-threads are in progress elsewhere), so test a library before promising it loads.
+3. **Don't download, install or run Miser for the user.** Link its releases and README; it's new, so let the user decide.
+4. **Library support is still being worked out** in the community (Miser ports of CFFI and bordeaux-threads are in progress elsewhere), so test a library before promising it loads.
 
 ## Running
 
