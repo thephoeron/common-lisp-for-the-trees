@@ -69,8 +69,6 @@ From the quicklisp-projects README:
 - The project needs a README, and its system definitions need `:description`, `:author` and `:license`.
 - Background: the blog posts "Getting a library into Quicklisp" and "Some problems when adding libraries to Quicklisp" (both January 2015), linked from that README.
 
-Build failures in a dist are reported the same way, as issues there.
-
 ## How to answer
 
 - Give the exact form to evaluate, with the system name in a string: `(ql:quickload "cl-ppcre")`.
