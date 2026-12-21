@@ -31,10 +31,6 @@ Each skill covers one part of everyday Lisp development and says where to look a
 
 Each skill records when its facts were last checked. [ROADMAP.md](ROADMAP.md) describes the shared outline and how skills are kept up to date.
 
-## Install
-
-The plugin is listed in the `thephoeron` marketplace, pinned to its latest release. See [thephoeron/claude-plugins](https://github.com/thephoeron/claude-plugins) for how to add it.
-
 ## Layout
 
 ```text
