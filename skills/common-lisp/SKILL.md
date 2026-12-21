@@ -139,16 +139,77 @@ Every time you write Common Lisp code, follow the style guide in *Learn Lisp The
 
 **Structure**
 - Break logic into small, focused, reusable functions; pull general logic (sorting inside a summing function, say) out into its own function.
-- Pick one dominant paradigm per program. When mixing them: pure functions for computation and transformation; macros only for compile-time code transformation, with their logic kept in functions; CLOS classes and methods for state and side effects.
+- Pick one dominant paradigm per program. When mixing them: pure functions for computation and transformation; macros by the rules under **Macros** below; CLOS classes and methods for state and side effects.
+
+**Macros**
+
+Common Lisp has several kinds of macro, and a rule for one kind rarely holds for the others. Follow the rules for each kind; the generalizations at the end are the only ones that hold for all of them. Sources: the HyperSpec first, then Doug Hoyte's *Let Over Lambda* and its code in `thephoeron/let-over-lambda` (Quicklisp system `let-over-lambda`), then `thephoeron/BAPHOMET`. *Let Over Lambda* covers everything macros can do, including patterns to avoid here.
+
+*Ordinary macros* (`defmacro`)
+- Define one only when it raises the level of abstraction: a new control or binding construct, a higher-level form that abstracts repetitive lower-level patterns, or a language for a paradigm whose added complexity buys added expressiveness. Expanding to forms at the level of the standard ones is not enough.
+- Backquote is only list-template syntax ([CLHS 2.4.6](https://www.lispworks.com/documentation/HyperSpec/Body/02_df.htm)); it isn't what makes a macro, and it builds data outside macros too.
+- Keep the logic in functions that the macro calls. Never destructively modify the macro's form argument: the consequences are undefined ([CLHS 3.1.2.1.2.2](https://www.lispworks.com/documentation/HyperSpec/Body/03_ababb.htm)). Don't rely on side effects in the expander, since when and how often expansion happens differs between evaluators and compilers.
+- Prevent variable capture and multiple evaluation with `gensym`, or alexandria's `with-gensyms` and `once-only`.
+- Anaphoric macros, which capture a variable such as `it` on purpose, only when that capture is the documented purpose; name them with the `a` prefix (`aif`, `alambda`).
+- Use `&body` for bodies, and give every macro a docstring saying what abstraction it adds.
+
+*Custom definers* (`define-*`, `def*`)
+- Don't define them by default. A definer that bundles options or boilerplate the canonical definer already accepts never qualifies.
+- Exception 1: a definer that gives definition bodies a capability the canonical definer lacks, as `defmacro!` does with automatic gensyms and once-only evaluation. Use let-over-lambda's `defmacro!`, `defmacro/g!` and `defun!` only when necessary, since they add dependencies; don't write new ones unless the user asks. A definer that walks backquoted bodies needs a portable quasiquote such as fare-quasiquote, because each implementation may read backquote into different forms.
+- Exception 2: a definer for a new algebraic data type whose instances must be first-class. Make each ADT a CLOS class with its own metaclass, through `closer-mop`, so that `find-class`, `typep`, `subtypep`, `print-object`, `describe-object` and `documentation` work on it as on any class, and BAPHOMET can add compatibility layers for it. Give each variant a constructor and a predicate. Don't make the definer depend on BAPHOMET.
+
+*Local macros* (`macrolet`)
+- Use them freely within one definition, including to remove local repetition.
+- Expanders must not refer to local variable or function bindings visible where the `macrolet` appears: the consequences are undefined ([CLHS `macrolet`](https://www.lispworks.com/documentation/HyperSpec/Body/s_flet_.htm)).
+
+*Modify macros* (`define-modify-macro`)
+- Only for read-modify-write operators in the style of `incf`, built on a function that already makes sense on its own.
+
+*Symbol macros* (`define-symbol-macro`, `symbol-macrolet`)
+- Use them for aliases to places, and prefer `with-slots` and `with-accessors` where they fit.
+- Never disguise expensive or side-effecting work as a variable reference.
+- `define-symbol-macro` signals a `program-error` when the symbol is already a global variable, and a `special` declaration for it in its scope has unspecified consequences ([CLHS](https://www.lispworks.com/documentation/HyperSpec/Body/m_defi_1.htm)). Never give one earmuffs.
+
+*Compiler macros* (`define-compiler-macro`)
+- Optimization only: the expansion must mean exactly what the call means. The standard doesn't say so outright, but no implementation is required to invoke a compiler macro or use its expansion, and none may inside a `notinline` declaration ([CLHS 3.2.2.1.3](https://www.lispworks.com/documentation/HyperSpec/Body/03_bbac.htm)), so any change of meaning makes behaviour depend on the compiler.
+- Decline by returning the `&whole` form. For a `(funcall #'name ...)` form, the lambda list destructures the form's `cddr` ([CLHS](https://www.lispworks.com/documentation/HyperSpec/Body/m_define.htm)); handle both shapes.
+- Only for functions you maintain.
+
+*Reader macros* (`set-macro-character`, `set-dispatch-macro-character`)
+- Only with an explicit, documented reason.
+- Never modify the standard readtable: the consequences are undefined ([CLHS 2.1.1.2](https://www.lispworks.com/documentation/HyperSpec/Body/02_aab.htm)). Don't change `*readtable*` as a side effect of loading either. Define named readtables with the named-readtables library and select them with `in-readtable`, as let-over-lambda does with `:lol-syntax`.
+- Prefer a dispatch sub-character under `#` to taking over a whole character.
+
+*What holds for every kind*
+- Never define one on an external symbol of the `COMMON-LISP` package, or change standard syntax: the consequences are undefined ([CLHS 11.1.2.1.2](https://www.lispworks.com/documentation/HyperSpec/Body/11_abab.htm), [2.1.1.2](https://www.lispworks.com/documentation/HyperSpec/Body/02_aab.htm)).
+- All of them act before evaluation, at read time or at macroexpansion and compile time. They make code or objects, not the program's run-time work.
+- Document what each adds. Use a docstring where `documentation` has a doc-type for it (`function` for macros, `compiler-macro`); document reader macros and symbol macros where they're defined.
+
+**Setf and types**
+
+*Setf*
+- Prefer setf functions, `(defun (setf name) ...)` or `(defgeneric (setf name) ...)`, to `defsetf` and `define-setf-expander`.
+- Use `define-setf-expander` only when a setf function can't do the job: a setf function receives values, not places, so it can't store back into a containing place as `ldb` or `getf` do.
+- For access to structured data, extend `generalized-reference` with methods on `%ref` and `(setf %ref)` instead of writing new accessors; for an ADT, specialize them on its class.
+- Don't assume whether a standardized accessor's place is a setf function or an expander: that is implementation-dependent ([CLHS 5.1.1.2](https://www.lispworks.com/documentation/HyperSpec/Body/05_aab.htm)).
+
+*Types* (`deftype`)
+- Only to name a combination of existing types: `and`, `or`, `not`, `member`, ranges, `satisfies`. Never for an ADT; those are CLOS classes (see *Custom definers*).
+- A `satisfies` type takes the name of a global one-argument predicate, never a lambda expression ([CLHS `satisfies`](https://www.lispworks.com/documentation/HyperSpec/Body/t_satisf.htm)); define that predicate where it's available at compile time.
+- Expansion must terminate, and a fully expanded type specifier must contain no circular structure ([CLHS `deftype`](https://www.lispworks.com/documentation/HyperSpec/Body/m_deftp.htm)).
+
+*Both*
+- Never define a setf function, setf expander or type on an external symbol of the `COMMON-LISP` package: the consequences are undefined ([CLHS 11.1.2.1.2](https://www.lispworks.com/documentation/HyperSpec/Body/11_abab.htm)).
 
 **Portability and libraries**
 - Write code that runs across implementations and platforms; when a problem needs implementation-specific code, find out how to make it work elsewhere too, looking at how established portable libraries do it.
 - Don't assume 64-bit; document any feature that needs it and offer an alternative.
 - Test on every implementation and platform available.
 - Use an existing library from Quicklisp, ocicl or Ultralisp rather than reinventing it, and package reusable code as libraries loadable through Quicklisp.
+- Prefer the user's own Quicklisp libraries over new code when they give a definite advantage (for example `cl-isaac` rather than a new PRNG); check each library's README for what it offers, and name the system. Find the current list by searching `projects/*/source.txt` in `quicklisp/quicklisp-projects` for "thephoeron"; load any not yet in the current dist from its GitHub repository, and say so. For security-sensitive randomness, use a vetted generator instead, and say why.
 
 **Precedence**
-- The rule against defining custom definer macros (`define-*` or `def*` style) unless the user asks overrides the guide's advice to abstract repeated patterns into macros.
+- The **Macros** rules above override the guide's advice to abstract repeated patterns into macros.
 - The guide calls itself suggestions rather than rules. Treat it as the default here, and say when and why you depart from it.
 
 ## How to answer
