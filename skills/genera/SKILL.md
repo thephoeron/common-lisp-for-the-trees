@@ -14,13 +14,13 @@ Maintained, commercial. Latest release **Portable Genera 2.0.8 (2026-07-10)**, p
 ## Sources, ranked
 
 1. **Symbolics**, `https://symbolics-dks.com/` (and the licensing pages it links): availability, licences and releases.
-2. **Historical documentation**: Genera release notes and manuals scanned at bitsavers.org (for example the Genera 8.x release notes).
+2. **Historical documentation**: Symbolics manuals and release notes scanned at bitsavers.org.
 3. **Secondary sources** (Wikipedia, press coverage): for dates, checked against Symbolics where possible.
 
 ## Ground rules
 
 1. **Separate eras:** Lisp machine hardware, Open Genera (Alpha), and Portable Genera (Linux and macOS) differ in installation and support.
-2. **Genera predates ANSI Common Lisp.** Genera 8.3 shipped the draft proposed ANSI standard (dpANS), and its Lisp includes non-standard dialects; don't assume portable code runs unchanged.
+2. **Genera predates the ANSI Common Lisp standard (1994)** and also runs other Lisp dialects; don't assume portable code runs unchanged, and check its documentation for the dialect in use.
 3. **Don't state licence terms or prices from memory**; check Symbolics.
 
 ## How to answer
@@ -33,4 +33,4 @@ Maintained, commercial. Latest release **Portable Genera 2.0.8 (2026-07-10)**, p
 - **Author:** Claude (Anthropic)
 - **Maintainer:** the Phoeron
 - **License:** MIT
-- **Snapshot:** checked 2026-12-21 against secondary sources (Wikipedia's Genera article, news of the non-commercial licence) and the scanned Genera 8.x release notes. Symbolics' own site wasn't read for this snapshot.
+- **Snapshot:** checked 2026-12-21 against secondary sources (Wikipedia's Genera article, news of the non-commercial licence). Symbolics' own site wasn't read for this snapshot.
