@@ -52,7 +52,7 @@ All in the README, `https://github.com/fukamachi/qlot`:
 One line per source: `<source> <project name> [args...]`. Sources:
 - `ql <project> [<version>|:latest|:upstream]`: from the Quicklisp dist, optionally at a dated dist version (`ql clack 2014-01-13`), the latest dist, or upstream git.
 - `ultralisp <project> [<version>]`: the same, from Ultralisp.
-- `dist <distinfo URL> [<dist version>]`: add a whole dist, such as `dist http://dist.ultralisp.org/`.
+- `dist <distinfo URL> [<dist version>]`: add a whole dist; take the URL from that dist's own instructions.
 - `ql-dist <dist name> <project> [<version>]`: take a project from a dist declared elsewhere in the file, whatever the priorities.
 - `git <project> <url> [:ref SHA | :branch NAME | :tag NAME]`.
 - `github <user/repo> [:ref | :branch | :tag]`: uses GitHub's API and tarballs, no git needed.
