@@ -42,8 +42,9 @@ Load that implementation's skill for details:
 1. **Build on, or for, the target platform.** Executables include the implementation's runtime; they don't cross platforms.
 2. **Handle foreign libraries:** a saved image remembers foreign libraries by path. Reload them at startup, or ship them with the application (Deploy does this).
 3. **Reset state at startup:** close streams and threads before saving, and reinitialise anything platform-dependent (paths, environment, random state) when the program starts.
-4. **Check the licence of everything shipped,** including the implementation's runtime licence (commercial implementations may have their own terms) and every library; ocicl's `collect-licenses` can help.
+4. **Check the licence of everything shipped,** including the implementation's runtime licence (commercial implementations may have their own terms) and every library.
 5. **Test the delivered program on a clean machine,** not only in the development image.
+6. **Build or save only when the user asks,** and say what will be written and where before doing it.
 
 ## How to answer
 
