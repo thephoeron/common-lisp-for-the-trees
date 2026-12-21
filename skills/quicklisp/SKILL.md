@@ -1,6 +1,6 @@
 ---
 name: "quicklisp"
-description: "Use for Quicklisp: where its site covers installing the client, loading and finding systems, dists and their indexes, local projects, checking whether a library is in the current dist or pending, finding a project's source, and submitting a project. For Ultralisp, use the ultralisp skill; for the language itself, the common-lisp skill."
+description: "Use for Quicklisp: loading and finding systems, dists and their indexes, local projects, checking whether a library is in the current dist or pending, finding a project's source, submitting a project, and where its site covers installing the client. For Ultralisp, use the ultralisp skill; for the language itself, the common-lisp skill."
 ---
 
 # Quicklisp
